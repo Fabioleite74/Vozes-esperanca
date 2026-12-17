@@ -1,11 +1,11 @@
 ---
 name: carrossel-instagram
-description: Cria carrosséis de Instagram completos (pesquisa, roteiro tela a tela, legenda, hashtags, horário e arte em PNG 1080x1350) seguindo um método de 6 etapas e um modelo de 7 telas, com a identidade visual do perfil @fabioleite_terapeuta (Terapia Floral de Bach e Ayurveda). Use sempre que o usuário pedir um carrossel, post em slides, "post de arrastar", conteúdo para o feed do Instagram, ideias de post sobre florais, Ayurveda, sono, ansiedade ou emoções, ou quiser transformar um tema, Reel ou texto em carrossel, mesmo que não use a palavra "carrossel".
+description: Cria carrosséis de Instagram completos (pesquisa, roteiro tela a tela, legenda, hashtags, horário, arte em PNG 1080x1350 e um .zip para baixar com as telas e a legenda) seguindo um método de 6 etapas e um modelo de 7 telas, com a identidade visual do perfil @fabioleite_terapeuta (Terapia Floral de Bach e Ayurveda). Use sempre que o usuário pedir um carrossel, post em slides, "post de arrastar", conteúdo para o feed do Instagram, ideias de post sobre florais, Ayurveda, sono, ansiedade ou emoções, ou quiser transformar um tema, Reel ou texto em carrossel, mesmo que não use a palavra "carrossel".
 ---
 
 # Carrossel de Instagram
 
-Esta skill transforma um tema em um carrossel pronto para postar: roteiro, legenda, hashtags, sugestão de dia e horário e as artes em PNG.
+Esta skill transforma um tema em um carrossel pronto para postar: roteiro, legenda, hashtags, sugestão de dia e horário, as artes em PNG e um .zip com tudo para baixar.
 
 O método veio da análise de um Reel sobre produção de conteúdo com IA. O que se aproveita é o processo, não o produto anunciado nele. A ideia central é que **cada escolha precisa de um motivo**: o gancho vem do que prende este público, o formato vem do que mais funciona no nicho, e a identidade visual existe para diferenciar o perfil dos posts genéricos feitos com IA.
 
@@ -60,7 +60,7 @@ Depois do roteiro, gere as artes. Se o usuário só quiser o texto, pare no rote
 
 O modelo `assets/template.html` já tem as 7 telas em 1080x1350 (formato retrato 4:5, que ocupa mais espaço no feed) com a paleta e as fontes do perfil.
 
-1. Copie `assets/template.html` para uma pasta de trabalho (por exemplo `carrosseis/<data>-<tema>/carrossel.html`, ou a pasta de rascunhos da sessão) e troque os textos de cada `<section class="slide">`. Para mais ou menos telas, duplique ou remova seções e ajuste a numeração.
+1. Copie `assets/template.html` para uma pasta de trabalho (por exemplo `<rascunhos>/carrossel-<tema>/carrossel.html`) e troque os textos de cada `<section class="slide">`. Para mais ou menos telas, duplique ou remova seções e ajuste a numeração.
 2. Gere os PNGs:
    ```bash
    node .claude/skills/carrossel-instagram/scripts/render.mjs <caminho/carrossel.html> <pasta-de-saida>
@@ -68,6 +68,15 @@ O modelo `assets/template.html` já tem as 7 telas em 1080x1350 (formato retrato
    O script usa o Playwright e salva `tela-01.png`, `tela-02.png`, ... na pasta de saída.
 3. Abra pelo menos a capa e uma tela interna para conferir se nenhum texto ficou cortado ou sobreposto. Se ficou, encurte o texto (melhor que diminuir a fonte, porque o celular é pequeno) e gere de novo.
 4. Envie as imagens ao usuário e peça aprovação tela por tela.
+5. Monte o pacote para baixar. Assim o usuário passa tudo para o celular de uma vez e copia a legenda sem precisar selecionar texto no chat:
+   - Escreva um `legenda.txt` na pasta de trabalho, em texto simples (sem markdown, porque o Instagram não formata asteriscos), com estas seções: `=== LEGENDA (copie e cole no Instagram) ===` (legenda completa, com o aviso e as hashtags no fim), `=== QUANDO POSTAR ===` e `=== ROTEIRO (para conferência) ===` (uma linha por tela).
+   - Gere o zip:
+     ```bash
+     python3 .claude/skills/carrossel-instagram/scripts/empacotar.py <pasta-das-telas> <legenda.txt> <pasta>/carrossel-<tema>.zip
+     ```
+   - Envie o `.zip` ao usuário como arquivo para baixar. Se ele pedir alterações depois, gere as telas e o zip de novo, para o pacote nunca ficar desatualizado.
+
+Salve a pasta de trabalho fora das pastas publicadas de um site (a pasta de rascunhos da sessão serve), para os carrosséis não irem parar no ar por engano.
 
 Se o Playwright não estiver disponível, entregue o HTML e explique como abrir no navegador, ou use outra ferramenta de design disponível (como o Canva) seguindo a mesma paleta e as mesmas fontes.
 
