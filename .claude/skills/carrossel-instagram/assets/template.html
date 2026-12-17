@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel — @fabioleite_terapeuta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* Modelo de 7 telas, 1080x1350 (4:5). Troque os textos de cada <section class="slide">.
+     Classes de fundo: .escuro (verde) e .claro (creme). Alterne entre as telas. */
+  :root {
+    --verde: #2F4A3A;
+    --creme: #F4EFE6;
+    --terracota: #C8643B;
+    --salvia: #A7B89A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #888; display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 40px 0; }
+
+  .slide {
+    width: 1080px; height: 1350px; position: relative; overflow: hidden;
+    padding: 150px 96px 120px; display: flex; flex-direction: column; justify-content: center;
+    font-family: 'Inter', sans-serif;
+  }
+  .escuro { background: var(--verde); color: var(--creme); }
+  .claro  { background: var(--creme); color: var(--verde); }
+
+  .perfil {
+    position: absolute; top: 64px; left: 96px; right: 96px;
+    display: flex; justify-content: space-between; align-items: center;
+    font: 600 30px 'Inter', sans-serif; letter-spacing: .02em; opacity: .85;
+  }
+  .perfil .pag { font-weight: 400; opacity: .7; }
+  .linha { position: absolute; left: 96px; right: 96px; top: 118px; height: 3px; background: var(--salvia); opacity: .6; }
+
+  .titulo { font: 400 120px/1.02 'Anton', sans-serif; text-transform: uppercase; letter-spacing: .005em; }
+  .titulo em { font-style: normal; color: var(--terracota); }
+  .subtitulo { margin-top: 48px; font: 400 44px/1.35 'Inter', sans-serif; max-width: 860px; }
+
+  .numero { font: 400 220px/1 'Anton', sans-serif; color: var(--terracota); }
+  .item-titulo { margin-top: 24px; font: 400 92px/1.05 'Anton', sans-serif; text-transform: uppercase; }
+  .texto { margin-top: 40px; font: 400 42px/1.45 'Inter', sans-serif; max-width: 880px; }
+  .destaque {
+    margin-top: 56px; padding: 28px 36px; border-left: 8px solid var(--terracota);
+    background: rgba(167, 184, 154, .22); font: 500 italic 52px/1.2 'Fraunces', serif;
+  }
+  .destaque small { display: block; margin-top: 10px; font: 400 32px/1.3 'Inter', sans-serif; font-style: normal; opacity: .85; }
+
+  .cta-caixa { margin-top: 56px; padding: 40px 48px; border-radius: 24px; background: var(--terracota); color: var(--creme); font: 600 48px/1.3 'Inter', sans-serif; }
+  .aviso { position: absolute; bottom: 64px; left: 96px; right: 96px; font: 400 26px/1.4 'Inter', sans-serif; opacity: .75; }
+  .arraste { position: absolute; bottom: 64px; right: 96px; font: 600 30px 'Inter', sans-serif; color: var(--terracota); }
+</style>
+</head>
+<body>
+
+<!-- TELA 1: CAPA — promessa forte e curta + subtítulo de reforço -->
+<section class="slide escuro">
+  <div class="perfil"><span>@fabioleite_terapeuta</span><span class="pag">1/7</span></div>
+  <div class="linha"></div>
+  <h1 class="titulo">Você dorme 8 horas e ainda acorda <em>cansado?</em></h1>
+  <p class="subtitulo">5 tipos de cansaço que o sono não resolve, e o floral de Bach para cada um.</p>
+  <div class="arraste">arraste →</div>
+</section>
+
+<!-- TELAS 2 a 6: um item por tela (número, TÍTULO, texto, destaque opcional) -->
+<section class="slide claro">
+  <div class="perfil"><span>@fabioleite_terapeuta</span><span class="pag">2/7</span></div>
+  <div class="linha"></div>
+  <div class="numero">1</div>
+  <h2 class="item-titulo">O cansaço de quem nunca para</h2>
+  <p class="texto">Você segue em frente mesmo exausto, porque desistir não é uma opção.</p>
+  <div class="destaque">Oak<small>para quem carrega tudo sozinho</small></div>
+</section>
+
+<section class="slide escuro">
+  <div class="perfil"><span>@fabioleite_terapeuta</span><span class="pag">3/7</span></div>
+  <div class="linha"></div>
+  <div class="numero">2</div>
+  <h2 class="item-titulo">A mente que não desliga</h2>
+  <p class="texto">O corpo deita, mas os pensamentos continuam rodando em círculo.</p>
+  <div class="destaque">White Chestnut<small>para pensamentos repetitivos</small></div>
+</section>
+
+<section class="slide claro">
+  <div class="perfil"><span>@fabioleite_terapeuta</span><span class="pag">4/7</span></div>
+  <div class="linha"></div>
+  <div class="numero">3</div>
+  <h2 class="item-titulo">O desânimo da segunda-feira</h2>
+  <p class="texto">Só de pensar na rotina, já bate o cansaço antes de começar.</p>
+  <div class="destaque">Hornbeam<small>para a preguiça mental diante da rotina</small></div>
+</section>
+
+<section class="slide escuro">
+  <div class="perfil"><span>@fabioleite_terapeuta</span><span class="pag">5/7</span></div>
+  <div class="linha"></div>
+  <div class="numero">4</div>
+  <h2 class="item-titulo">O esgotamento total</h2>
+  <p class="texto">Depois de um período longo de esforço, não sobra energia para nada.</p>
+  <div class="destaque">Olive<small>para a exaustão física e mental</small></div>
+</section>
+
+<section class="slide claro">
+  <div class="perfil"><span>@fabioleite_terapeuta</span><span class="pag">6/7</span></div>
+  <div class="linha"></div>
+  <div class="numero">5</div>
+  <h2 class="item-titulo">O peso da responsabilidade</h2>
+  <p class="texto">Você dá conta de tudo, até o dia em que sente que não vai conseguir.</p>
+  <div class="destaque">Elm<small>para quem se sente sobrecarregado</small></div>
+</section>
+
+<!-- TELA 7: CTA — pedir comentário com palavra-chave ou número -->
+<section class="slide escuro">
+  <div class="perfil"><span>@fabioleite_terapeuta</span><span class="pag">7/7</span></div>
+  <div class="linha"></div>
+  <h2 class="titulo">Qual é o <em>seu</em> cansaço?</h2>
+  <div class="cta-caixa">Comenta o número aqui embaixo que eu te conto como o floral pode ajudar.</div>
+  <p class="aviso">Os florais complementam e não substituem o acompanhamento médico.</p>
+</section>
+
+</body>
+</html>
