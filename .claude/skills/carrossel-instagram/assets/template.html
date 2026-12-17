@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Carrossel — @fabioleite_terapeuta</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
+  /* Fontes: usa os arquivos da pasta fonts/ (ao lado deste HTML) e, se faltarem, baixa do Google Fonts. */
+  @font-face { font-family: 'Anton'; font-weight: 400; src: url(fonts/anton.woff2) format('woff2'), url(https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm3Kz-C8.woff2) format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 100 900; src: url(fonts/inter.woff2) format('woff2'), url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2'); }
+  @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 500; src: url(fonts/fraunces-italic.woff2) format('woff2'), url(https://fonts.gstatic.com/s/fraunces/v40/6NUs8FyLNQOQZAnv9ZwNjucMHVn85Ni7emAe9lKqZTnbB-gzTK0K1ChJdt9hFwpX9W37lm1_mv0iQg.woff2) format('woff2'); }
   /* Modelo de 7 telas, 1080x1350 (4:5). Troque os textos de cada <section class="slide">.
      Classes de fundo: .escuro (verde) e .claro (creme). Alterne entre as telas. */
   :root {

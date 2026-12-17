@@ -58,27 +58,29 @@ Depois do roteiro, gere as artes. Se o usuário só quiser o texto, pare no rote
 
 ## Gerar as artes
 
-O modelo `assets/template.html` já tem as 7 telas em 1080x1350 (formato retrato 4:5, que ocupa mais espaço no feed) com a paleta e as fontes do perfil.
+O modelo `assets/template.html` já tem as 7 telas em 1080x1350 (formato retrato 4:5, que ocupa mais espaço no feed) com a paleta e as fontes do perfil. As fontes estão em `assets/fonts/`, para as artes saírem certas mesmo sem internet.
 
-1. Copie `assets/template.html` para uma pasta de trabalho (por exemplo `<rascunhos>/carrossel-<tema>/carrossel.html`) e troque os textos de cada `<section class="slide">`. Para mais ou menos telas, duplique ou remova seções e ajuste a numeração.
+Nos comandos abaixo, `<skill>` é a pasta onde está este SKILL.md (no Claude Code de um projeto costuma ser `.claude/skills/carrossel-instagram`; no chat do Claude, é a pasta onde a skill foi instalada).
+
+1. Crie uma pasta de trabalho (por exemplo `carrossel-<tema>/`) e copie para ela o **conteúdo inteiro** de `<skill>/assets/` (o `template.html` e a pasta `fonts/`, que precisa ficar ao lado do HTML). Renomeie o HTML para `carrossel.html` e troque os textos de cada `<section class="slide">`. Para mais ou menos telas, duplique ou remova seções e ajuste a numeração.
 2. Gere os PNGs:
    ```bash
-   node .claude/skills/carrossel-instagram/scripts/render.mjs <caminho/carrossel.html> <pasta-de-saida>
+   node <skill>/scripts/render.mjs <caminho/carrossel.html> <pasta-de-saida>
    ```
-   O script usa o Playwright e salva `tela-01.png`, `tela-02.png`, ... na pasta de saída.
+   Se não houver Node, use a versão em Python: `python3 <skill>/scripts/render.py <caminho/carrossel.html> <pasta-de-saida>` (se faltar o pacote, tente `pip install playwright && python3 -m playwright install chromium`). Os dois salvam `tela-01.png`, `tela-02.png`, ... e avisam se algum texto passou da borda.
 3. Abra pelo menos a capa e uma tela interna para conferir se nenhum texto ficou cortado ou sobreposto. Se ficou, encurte o texto (melhor que diminuir a fonte, porque o celular é pequeno) e gere de novo.
 4. Envie as imagens ao usuário e peça aprovação tela por tela.
 5. Monte o pacote para baixar. Assim o usuário passa tudo para o celular de uma vez e copia a legenda sem precisar selecionar texto no chat:
    - Escreva um `legenda.txt` na pasta de trabalho, em texto simples (sem markdown, porque o Instagram não formata asteriscos), com estas seções: `=== LEGENDA (copie e cole no Instagram) ===` (legenda completa, com o aviso e as hashtags no fim), `=== QUANDO POSTAR ===` e `=== ROTEIRO (para conferência) ===` (uma linha por tela).
    - Gere o zip:
      ```bash
-     python3 .claude/skills/carrossel-instagram/scripts/empacotar.py <pasta-das-telas> <legenda.txt> <pasta>/carrossel-<tema>.zip
+     python3 <skill>/scripts/empacotar.py <pasta-das-telas> <legenda.txt> <pasta>/carrossel-<tema>.zip
      ```
    - Envie o `.zip` ao usuário como arquivo para baixar. Se ele pedir alterações depois, gere as telas e o zip de novo, para o pacote nunca ficar desatualizado.
 
 Salve a pasta de trabalho fora das pastas publicadas de um site (a pasta de rascunhos da sessão serve), para os carrosséis não irem parar no ar por engano.
 
-Se o Playwright não estiver disponível, entregue o HTML e explique como abrir no navegador, ou use outra ferramenta de design disponível (como o Canva) seguindo a mesma paleta e as mesmas fontes.
+Se não for possível gerar os PNGs (sem Playwright ou sem navegador), ainda assim entregue o pacote: ponha no zip o `carrossel.html`, a pasta `fonts/` e o `legenda.txt`, e explique que, ao abrir o HTML no navegador do computador, dá para salvar cada tela com um print. Outra saída é usar uma ferramenta de design disponível (como o Canva) com a mesma paleta e as mesmas fontes.
 
 ## Cuidados com o conteúdo
 
